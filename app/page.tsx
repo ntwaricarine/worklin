@@ -45,7 +45,7 @@ export default function Home() {
         <a className="brand" href="#"><span className="brand-mark">W</span> worklin<span className="brand-dot">.</span></a>
         <div className="nav-links"><a href="#jobs">Find jobs</a><a href="#how">How it works</a><a href="#employers">For employers</a></div>
         <div className="nav-actions">
-          <button className="text-button" onClick={() => { setMode("seeker"); document.getElementById("jobs")?.scrollIntoView({ behavior: "smooth" }); }}>Sign in</button>
+          <a className="text-button" href="/account">Sign in / Register</a>
           <button className="nav-cta" onClick={() => { setMode("employer"); setShowForm(true); document.getElementById("employers")?.scrollIntoView({ behavior: "smooth" }); }}>Post a job <span>↗</span></button>
         </div>
       </nav>
