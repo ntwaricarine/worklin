@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useState } from "react";
 
 type Job = { _id?: string; title: string; company: string; location: string; type: string; description: string; createdAt?: string };
 const sampleJobs: Job[] = [
@@ -17,6 +17,24 @@ export default function Home() {
   const [showForm, setShowForm] = useState(false);
   const [notice, setNotice] = useState("");
   const [form, setForm] = useState({ title: "", company: "", location: "Kigali, Rwanda", type: "Full-time", description: "", category: "General", skills: "", workersNeeded: "1", workingDays: "", workingHours: "", hourlyRate: "", duration: "", startDate: "", requirements: "" });
+
+  useEffect(() => {
+    fetch("/api/jobs", { cache: "no-store" })
+      .then(response => response.ok ? response.json() : Promise.reject())
+      .then(data => { if (Array.isArray(data.jobs)) setJobs(data.jobs.length ? data.jobs : sampleJobs); })
+      .catch(() => setJobs(sampleJobs));
+  }, []);
+
+  async function applyJob(job: Job) {
+    if (!job._id) { setNotice("Iki ni urugero rw'akazi. Injira cyangwa utegereze akazi nyako kazatangazwa."); return; }
+    try {
+      const response = await fetch("/api/applications", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jobId: job._id }) });
+      const data = await response.json();
+      if (response.status === 401) { window.location.href = "/account"; return; }
+      if (!response.ok) throw new Error(data.error || "Ntibyashobotse gusaba akazi.");
+      setNotice("Ubusabe bwawe bwoherejwe. Reba uko buhagaze muri dashboard yawe.");
+    } catch (error) { setNotice(error instanceof Error ? error.message : "Habaye ikibazo."); }
+  }
 
   const filtered = useMemo(() => jobs.filter(job =>
     [job.title, job.company, job.description].join(" ").toLowerCase().includes(query.toLowerCase()) &&
@@ -92,7 +110,7 @@ export default function Home() {
           <div className="job-list">
             {filtered.map((job, index) => <article className="job-card" key={job._id || job.title + job.company}>
               <div className="job-index">0{index + 1}</div><div className="job-main"><h3>{job.title}</h3><p>{job.company} <span>·</span> {job.location}</p><small>{job.description}</small></div>
-              <div className="job-meta"><span>{job.type}</span><button aria-label={`View ${job.title}`} onClick={() => setNotice(`To apply for ${job.title}, contact the employer directly. Application accounts will be added in a future release.`)}>↗</button></div>
+              <div className="job-meta"><span>{job.type}</span><button aria-label={`View ${job.title}`} onClick={() => applyJob(job)}>↗</button></div>
             </article>)}
             {filtered.length === 0 && <div className="empty-state">No matching roles yet. Try another keyword or location.</div>}
           </div>
