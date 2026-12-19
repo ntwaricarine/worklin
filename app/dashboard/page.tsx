@@ -71,6 +71,7 @@ export default function DashboardPage() {
         {message && <div className="profile-success">{message}</div>}{error && <div className="account-error">{error}</div>}
         <button className="account-submit" disabled={saving}>{saving ? "Birabikwa..." : "Bika umwirondoro →"}</button>
       </form></div>
+      <WorkTools role={account.role} />
     </div>
   </main>;
 }
