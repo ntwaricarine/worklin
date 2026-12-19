@@ -52,8 +52,8 @@ export default function Home() {
       setForm({ title: "", company: "", location: "Kigali, Rwanda", type: "Full-time", description: "", category: "General", skills: "", workersNeeded: "1", workingDays: "", workingHours: "", hourlyRate: "", duration: "", startDate: "", requirements: "" });
       setShowForm(false);
       setNotice("Your job has been published successfully.");
-    } catch {
-      setNotice("Job publishing needs a working MongoDB connection. Add MONGODB_URI to your environment variables.");
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "Ntibyashobotse gutangaza akazi. Injira muri konti y'umukoresha.");
     }
   }
 
