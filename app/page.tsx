@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useMemo, useState } from "react";
+import StockManager from "./components/StockManager";
 
 type Job = { _id?: string; title: string; company: string; location: string; type: string; description: string; createdAt?: string };
 const sampleJobs: Job[] = [
@@ -43,7 +44,7 @@ export default function Home() {
     <main>
       <nav className="nav wrap">
         <a className="brand" href="#"><span className="brand-mark">W</span> worklin<span className="brand-dot">.</span></a>
-        <div className="nav-links"><a href="#jobs">Find jobs</a><a href="#how">How it works</a><a href="#employers">For employers</a></div>
+        <div className="nav-links"><a href="#jobs">Find jobs</a><a href="#stock">Stock</a><a href="#how">How it works</a><a href="#employers">For employers</a></div>
         <div className="nav-actions">
           <button className="text-button" onClick={() => { setMode("seeker"); document.getElementById("jobs")?.scrollIntoView({ behavior: "smooth" }); }}>Sign in</button>
           <button className="nav-cta" onClick={() => { setMode("employer"); setShowForm(true); document.getElementById("employers")?.scrollIntoView({ behavior: "smooth" }); }}>Post a job <span>↗</span></button>
@@ -98,6 +99,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <StockManager />
 
       <section className="split-section wrap" id="how">
         <div className="split-card seeker-card"><div className="card-number">01 / FOR JOB SEEKERS</div><div className="big-symbol">↗</div><h2>Your next opportunity<br />is closer than you think.</h2><p>Explore roles, discover teams, and take the next step in your career with confidence.</p><button onClick={() => { setMode("seeker"); document.getElementById("jobs")?.scrollIntoView({ behavior: "smooth" }); }}>Explore opportunities <span>→</span></button></div>
