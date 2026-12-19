@@ -1,9 +1,11 @@
 import { NextResponse } from "next/server";
-import clientPromise from "@/lib/mongodb";
+import getMongoClient from "@/lib/mongodb";
+
+export const runtime = "nodejs";
 
 export async function GET() {
   try {
-    const client = await clientPromise;
+    const client = await getMongoClient();
     const db = client.db(process.env.MONGODB_DB || "worklin");
     const jobs = await db.collection("jobs").find({ status: { $ne: "closed" } }).sort({ createdAt: -1 }).limit(100).toArray();
     return NextResponse.json({ jobs });
@@ -24,7 +26,7 @@ export async function POST(request: Request) {
     if (!title || !company || !location || !description) {
       return NextResponse.json({ error: "Please complete all required fields." }, { status: 400 });
     }
-    const client = await clientPromise;
+    const client = await getMongoClient();
     const db = client.db(process.env.MONGODB_DB || "worklin");
     const job = { title, company, location, type, description, status: "open", createdAt: new Date() };
     const result = await db.collection("jobs").insertOne(job);
