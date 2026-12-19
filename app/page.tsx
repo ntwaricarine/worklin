@@ -16,7 +16,7 @@ export default function Home() {
   const [jobs, setJobs] = useState<Job[]>(sampleJobs);
   const [showForm, setShowForm] = useState(false);
   const [notice, setNotice] = useState("");
-  const [form, setForm] = useState({ title: "", company: "", location: "Kigali, Rwanda", type: "Full-time", description: "" });
+  const [form, setForm] = useState({ title: "", company: "", location: "Kigali, Rwanda", type: "Full-time", description: "", category: "General", skills: "", workersNeeded: "1", workingDays: "", workingHours: "", hourlyRate: "", duration: "", startDate: "", requirements: "" });
 
   const filtered = useMemo(() => jobs.filter(job =>
     [job.title, job.company, job.description].join(" ").toLowerCase().includes(query.toLowerCase()) &&
@@ -31,7 +31,7 @@ export default function Home() {
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Unable to publish job.");
       setJobs(current => [data.job, ...current]);
-      setForm({ title: "", company: "", location: "Kigali, Rwanda", type: "Full-time", description: "" });
+      setForm({ title: "", company: "", location: "Kigali, Rwanda", type: "Full-time", description: "", category: "General", skills: "", workersNeeded: "1", workingDays: "", workingHours: "", hourlyRate: "", duration: "", startDate: "", requirements: "" });
       setShowForm(false);
       setNotice("Your job has been published successfully.");
     } catch {
@@ -108,8 +108,17 @@ export default function Home() {
         <label>Job title<input required value={form.title} onChange={e => setForm({ ...form, title: e.target.value })} placeholder="e.g. Product Designer" /></label>
         <label>Company name<input required value={form.company} onChange={e => setForm({ ...form, company: e.target.value })} placeholder="Your company" /></label>
         <label>Location<input required value={form.location} onChange={e => setForm({ ...form, location: e.target.value })} placeholder="Kigali, Rwanda or Remote" /></label>
-        <label>Employment type<select value={form.type} onChange={e => setForm({ ...form, type: e.target.value })}><option>Full-time</option><option>Part-time</option><option>Contract</option><option>Internship</option><option>Remote</option></select></label>
+        <label>Employment type<select value={form.type} onChange={e => setForm({ ...form, type: e.target.value })}><option>Full-time</option><option>Part-time</option><option>Temporary</option><option>Casual</option><option>Contract</option><option>Internship</option><option>Remote</option></select></label>
+        <label>Job category<input value={form.category} onChange={e => setForm({ ...form, category: e.target.value })} placeholder="e.g. Hospitality, Construction" /></label>
+        <label>Workers needed<input type="number" min="1" value={form.workersNeeded} onChange={e => setForm({ ...form, workersNeeded: e.target.value })} /></label>
+        <label>Hourly rate (RWF)<input type="number" min="0" value={form.hourlyRate} onChange={e => setForm({ ...form, hourlyRate: e.target.value })} placeholder="e.g. 2500" /></label>
+        <label>Working days<input value={form.workingDays} onChange={e => setForm({ ...form, workingDays: e.target.value })} placeholder="e.g. Monday - Friday" /></label>
+        <label>Working hours<input value={form.workingHours} onChange={e => setForm({ ...form, workingHours: e.target.value })} placeholder="e.g. 08:00 - 17:00" /></label>
+        <label>Expected duration<input value={form.duration} onChange={e => setForm({ ...form, duration: e.target.value })} placeholder="e.g. 2 weeks" /></label>
+        <label>Starting date<input type="date" value={form.startDate} onChange={e => setForm({ ...form, startDate: e.target.value })} /></label>
+        <label className="wide">Required skills<input value={form.skills} onChange={e => setForm({ ...form, skills: e.target.value })} placeholder="List required skills and qualifications" /></label>
         <label className="wide">Job description<textarea required rows={4} value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} placeholder="Describe the role and the person you’re looking for..." /></label>
+        <label className="wide">Additional requirements<textarea rows={3} value={form.requirements} onChange={e => setForm({ ...form, requirements: e.target.value })} placeholder="Any additional requirements..." /></label>
         <button className="submit-job" type="submit">Publish job <span>→</span></button>
       </form></section>}
 
